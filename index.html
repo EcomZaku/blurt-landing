@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hookline — Say the ad. Ship the copy.</title>
+  <meta name="description" content="Voice dictation for people who run stores and ads. Talk through hooks, briefs and customer replies, and Hookline types them clean wherever your cursor is.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c8f542'/%3E%3Cpath d='M11 8v9a5 5 0 0 0 10 0v-2' stroke='%23131a00' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='11' cy='8' r='2.2' fill='%23131a00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Hookline home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M11 8v9a5 5 0 0 0 10 0v-2"/><circle cx="11" cy="8" r="2.2"/></svg>
+      <span>Hookline</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#try">Try it</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="#pricing">Sign in</a>
+      <a class="btn btn--accent" href="#download">Download free</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <p class="pill"><span class="pill__dot"></span> New: Hookline for iPhone is here</p>
+      <h1>Say the ad.<br><em>Ship the copy.</em></h1>
+      <p class="hero__sub">Hold a key and talk through the hook, the brief or the customer reply. Hookline drops clean, punctuated text into your ad account, your store admin or your team chat — about three times faster than typing it.</p>
+      <div class="hero__actions" id="download">
+        <a class="btn btn--accent btn--lg" href="#pricing">Download for Mac</a>
+        <a class="btn btn--outline btn--lg" href="#pricing">Download for Windows</a>
+      </div>
+      <p class="hero__note">Free to start · No card needed · Also on iPhone</p>
+
+      <div class="demo" aria-label="Animated product demo">
+        <div class="demo__bar">
+          <span class="demo__dots"><i></i><i></i><i></i></span>
+          <span class="demo__app" id="demoApp">Ad copy</span>
+          <span class="demo__key"><kbd>fn</kbd> held</span>
+        </div>
+        <div class="demo__body">
+          <div class="demo__col">
+            <span class="demo__label">What you said</span>
+            <p class="demo__raw" id="demoRaw"></p>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+          </div>
+          <div class="demo__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+          <div class="demo__col demo__col--out">
+            <span class="demo__label">What got typed</span>
+            <p class="demo__clean" id="demoClean"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS EVERYWHERE -->
+  <section class="strip">
+    <div class="wrap">
+      <p class="strip__title">Everything a store needs written, wherever you write it</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Ad copy</span><span>Product pages</span><span>Creative briefs</span><span>Support replies</span><span>Email flows</span><span>SMS</span><span>Supplier chats</span><span>Team chat</span><span>AI prompts</span><span>Review replies</span><span>Landing pages</span><span>Video scripts</span>
+          <span>Ad copy</span><span>Product pages</span><span>Creative briefs</span><span>Support replies</span><span>Email flows</span><span>SMS</span><span>Supplier chats</span><span>Team chat</span><span>AI prompts</span><span>Review replies</span><span>Landing pages</span><span>Video scripts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEED RACE -->
+  <section class="section" id="speed">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">The math</p>
+        <h2>You talk at 150 words a minute. You type at 40.</h2>
+        <p class="lead">Same sixty-word ad variation, two ways. When you need twenty of them by Friday, the keyboard is the bottleneck.</p>
+        <button class="btn btn--outline" id="raceBtn">Run it again</button>
+      </div>
+      <div class="race reveal" id="race">
+        <div class="race__row">
+          <div class="race__head"><span>Typing</span><span class="race__time" id="typeTime">0s</span></div>
+          <div class="race__track"><div class="race__fill" id="typeFill"></div></div>
+          <p class="race__words" id="typeWords">0 / 60 words</p>
+        </div>
+        <div class="race__row race__row--win">
+          <div class="race__head"><span>Hookline</span><span class="race__time" id="speakTime">0s</span></div>
+          <div class="race__track"><div class="race__fill race__fill--accent" id="speakFill"></div></div>
+          <p class="race__words" id="speakWords">0 / 60 words</p>
+        </div>
+        <p class="race__foot" id="raceFoot">Clock sped up 12× so you don't have to sit through it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section--alt" id="how">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>Three moves. No new window.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__num">1</span>
+          <h3>Hold the key</h3>
+          <p>Click into any text field and hold <kbd>fn</kbd>. A small bar shows Hookline is listening.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">2</span>
+          <h3>Say it your way</h3>
+          <p>Ramble, restart, change your mind mid-sentence. You don't have to speak like a robot or say "comma".</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num">3</span>
+          <h3>Let go</h3>
+          <p>The cleaned-up text lands where your cursor is — fillers gone, punctuation in, names spelled right.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Features</p>
+        <h2>It writes what you meant, not just what you said.</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--wide reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
+          <h3>Auto-edit</h3>
+          <p>Ums, false starts and "wait, actually" get cleaned out. Lists become lists. Paragraphs break where they should.</p>
+          <div class="chips"><span class="chip chip--strike">um</span><span class="chip chip--strike">like</span><span class="chip chip--strike">you know</span><span class="chip chip--strike">scratch that</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8"/></svg></div>
+          <h3>Every app</h3>
+          <p>No plugins, no copy-paste. If you can type there, you can talk there.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg></div>
+          <h3>Your dictionary</h3>
+          <p>It learns your product names, ingredients, SKUs and ad jargon, so it stops guessing.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg></div>
+          <h3>Tone that fits</h3>
+          <p>Loose in team chat, tidy with suppliers, punchy in ad copy. Same voice, right register.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div>
+          <h3>Voice snippets</h3>
+          <p>Say "returns policy" and get the whole paragraph. Save anything you type twice.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 8v4M16 8v4M4 10v1M20 10v1"/><path d="M6 19h12"/></svg></div>
+          <h3>Quiet mode</h3>
+          <p>Works at a murmur, so the warehouse, the co-working desk and the train are all fair game.</p>
+        </article>
+        <article class="card card--wide reveal">
+          <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg></div>
+          <h3>Switch languages mid-sentence</h3>
+          <p>Start in English, finish in Spanish. Hookline follows along without a settings change.</p>
+          <div class="chips"><span class="chip">English</span><span class="chip">Español</span><span class="chip">Français</span><span class="chip">Deutsch</span><span class="chip">हिन्दी</span><span class="chip">日本語</span><span class="chip">+ more</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRY IT -->
+  <section class="section section--alt" id="try">
+    <div class="wrap split split--center">
+      <div class="reveal">
+        <p class="eyebrow">Try it here</p>
+        <h2>Go on. Say something messy.</h2>
+        <p class="lead">Press the button and talk for a few seconds. This demo runs on your browser's built-in speech recognition, so it's a rough sketch of the real app — but you'll get the idea.</p>
+        <p class="tiny" id="tryNote">Your audio is handled by your browser. Nothing is sent to us.</p>
+      </div>
+      <div class="try reveal">
+        <div class="try__screen">
+          <p class="try__text" id="tryText" aria-live="polite"><span class="try__placeholder">Your words show up here…</span></p>
+        </div>
+        <div class="try__controls">
+          <button class="mic" id="micBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <span id="micLabel">Start talking</span>
+          </button>
+          <button class="btn btn--ghost" id="copyBtn" disabled>Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="section" id="uses">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Who it's for</p>
+        <h2>Built for people who run stores and ads.</h2>
+      </div>
+      <div class="tabs reveal">
+        <div class="tabs__list" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="0">Media buyers</button>
+          <button role="tab" aria-selected="false" data-tab="1">Copywriters</button>
+          <button role="tab" aria-selected="false" data-tab="2">Store owners</button>
+          <button role="tab" aria-selected="false" data-tab="3">Support</button>
+          <button role="tab" aria-selected="false" data-tab="4">Creative teams</button>
+        </div>
+        <div class="tabs__panel" id="tabPanel">
+          <h3 id="tabTitle"></h3>
+          <p id="tabBody"></p>
+          <ul id="tabList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section section--alt" id="pricing">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Pricing</p>
+        <h2>Start free. Upgrade when you run out of words.</h2>
+        <div class="toggle" role="group" aria-label="Billing period">
+          <button class="is-on" data-bill="monthly">Monthly</button>
+          <button data-bill="yearly">Yearly <span>−20%</span></button>
+        </div>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Free</h3>
+          <p class="plan__price"><b>$0</b></p>
+          <p class="plan__desc">Enough to find out you never want to go back.</p>
+          <ul>
+            <li>2,000 words a week</li>
+            <li>Auto-edit and punctuation</li>
+            <li>Mac, Windows and iPhone</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#download">Download free</a>
+        </article>
+        <article class="plan plan--featured reveal">
+          <span class="plan__tag">Most popular</span>
+          <h3>Pro</h3>
+          <p class="plan__price"><b data-monthly="$10" data-yearly="$8">$10</b><span>/ month</span></p>
+          <p class="plan__desc">For people who write ads for a living.</p>
+          <ul>
+            <li>Unlimited words</li>
+            <li>Personal dictionary and snippets</li>
+            <li>Tone matching per app</li>
+            <li>Priority processing</li>
+          </ul>
+          <a class="btn btn--accent btn--block" href="#download">Start 14-day trial</a>
+        </article>
+        <article class="plan reveal">
+          <h3>Team</h3>
+          <p class="plan__price"><b data-monthly="$18" data-yearly="$14">$18</b><span>/ seat / month</span></p>
+          <p class="plan__desc">One shared vocabulary for the whole store team.</p>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Shared dictionary and snippets</li>
+            <li>Admin controls and SSO</li>
+            <li>Central billing</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#download">Talk to us</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap wrap--narrow">
+      <div class="section__head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Fair questions.</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>How is this different from the dictation my computer already has?</summary>
+          <p>Built-in dictation writes down every sound you make, including the ums and the sentence you abandoned halfway. Hookline edits as it goes, so what lands on the page reads like you typed it carefully.</p>
+        </details>
+        <details>
+          <summary>Do I have to say punctuation out loud?</summary>
+          <p>No. Talk the way you'd talk to a person. Commas, full stops, question marks and paragraph breaks are added for you.</p>
+        </details>
+        <details>
+          <summary>What happens to my recordings?</summary>
+          <p>Audio is processed to produce your text and then discarded. You can switch on a mode that keeps nothing at all, and your dictations are never used for training unless you opt in.</p>
+        </details>
+        <details>
+          <summary>Does it work with accents?</summary>
+          <p>Yes. It also gets better with use, because your personal dictionary fills up with the names and terms you actually say.</p>
+        </details>
+        <details>
+          <summary>Can I cancel whenever?</summary>
+          <p>Any time, from settings, in two clicks. You keep Pro until the end of the period you paid for, then drop back to Free.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta">
+    <div class="wrap cta__inner reveal">
+      <h2>Twenty hooks before your coffee goes cold.</h2>
+      <p>Two minutes to install. Your first ad variation will be done before you'd have finished typing the headline.</p>
+      <div class="hero__actions">
+        <a class="btn btn--dark btn--lg" href="#download">Download free</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <a class="brand" href="#top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M11 8v9a5 5 0 0 0 10 0v-2"/><circle cx="11" cy="8" r="2.2"/></svg>
+        <span>Hookline</span>
+      </a>
+      <p class="tiny">Say the ad. Ship the copy.</p>
+    </div>
+    <div class="footer__cols">
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#try">Demo</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a></div>
+    </div>
+  </div>
+  <div class="wrap footer__base"><span>© 2026 Hookline. Demo site with placeholder copy.</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
