@@ -1,8 +1,8 @@
-# Hookline landing page
+# Blurt landing page
 
 An original landing page for a voice-dictation app aimed at ecommerce teams (media buyers, copywriters, store owners). Plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
-"Hookline" is a placeholder brand. The copy, prices and feature claims are placeholders too, so swap them for your own before you publish.
+"Blurt" is a placeholder brand. The copy, prices and feature claims are placeholders too, so swap them for your own before you publish.
 
 ## Run it
 
@@ -24,6 +24,6 @@ The "Try it" section uses the browser's built-in speech recognition (Chrome, Edg
 
 ## Rebrand it
 
-- Name: search and replace `Hookline`
+- Name: search and replace `Blurt`
 - Colours: edit `--accent`, `--bg` and the other variables in `styles.css`
 - Logo: the inline SVG with class `brand__mark` in `index.html`, plus the favicon in `<head>`

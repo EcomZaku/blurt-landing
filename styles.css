@@ -72,7 +72,7 @@ kbd {
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.25rem var(--display); letter-spacing: -0.02em; }
 .brand__mark { width: 30px; height: 30px; }
 .brand__mark rect { fill: var(--accent); }
-.brand__mark path { stroke: var(--accent-ink); stroke-width: 3.5; stroke-linecap: round; fill: none; }
+.brand__mark path { stroke: var(--accent-ink); stroke-width: 3; stroke-linecap: round; fill: none; }
 .brand__mark circle { fill: var(--accent-ink); }
 .nav__links { display: flex; gap: 28px; font-size: 0.95rem; color: var(--muted); }
 .nav__links a:hover { color: var(--text); }
