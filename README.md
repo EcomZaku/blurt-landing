@@ -2,6 +2,8 @@
 
 **Blurt it out. Ship the copy.**
 
+**Live site:** https://ecomzaku.github.io/blurt-landing/
+
 The landing page for Blurt, a voice-dictation app for people who run stores and ads. Talk through a hook, a brief or a customer reply, and Blurt types it clean wherever your cursor is.
 
 ![The Blurt landing page](docs/screenshot.png)
